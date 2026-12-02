@@ -1,60 +1,74 @@
 # Development Roadmap
 
-> **Status:** Initial roadmap. Milestones should be marked complete only after the relevant work has been tested and documented.
+> **Status:** Active prototype planning. Tick a task only when the work has actually been completed and, where applicable, tested.
 
 ## 1. Mechanical design
 
-- [ ] Finalise hand and forearm geometry.
-- [ ] Define joint axes, travel limits and linkage geometry.
-- [ ] Select servo locations and mounting arrangements.
-- [ ] Check clearances, cable paths and pinch points.
-- [ ] Record CAD revisions and fabrication settings.
+- [ ] Finalise palm, finger and forearm geometry.
+- [ ] Define joint axes, tendon paths and elastic return arrangement.
+- [ ] Confirm mounting positions for the five FS90 servos.
+- [ ] Define cable routing and strain relief.
+- [ ] Add mechanical travel stops and check pinch points.
+- [ ] Record CAD revision and print settings.
 
-## 2. Electronics
+## 2. Sensor hardware
 
-- [ ] Select the exact ESP32 board.
-- [ ] Confirm PCA9685 quantity and I²C address plan.
-- [ ] Confirm whether a TCA9548A is required.
-- [ ] Select and document each sensor.
-- [ ] Select servos based on measured mechanical requirements.
-- [ ] Calculate and document the servo power budget.
-- [ ] Build and inspect the wiring harness.
+- [ ] Confirm the seven active MPU-6050 sensor positions.
+- [ ] Keep the eighth IMU as a spare unless the design changes.
+- [ ] Assign each active sensor to a TCA9548A channel.
+- [ ] Confirm the ESP32-C3 pin map and I²C wiring.
+- [ ] Verify every sensor is detected independently.
+- [ ] Record sensor axis orientation and mounting reference.
 
-## 3. Component bring-up
+## 3. Sensor firmware and calibration
 
-- [ ] Verify controller power and programming.
-- [ ] Scan and verify I²C devices.
-- [ ] Test each sensor independently.
-- [ ] Test each servo independently using a suitable external supply.
-- [ ] Establish safe pulse limits and neutral positions.
-- [ ] Record test results and any component-specific issues.
+- [ ] Initialise the TCA9548A and each active IMU.
+- [ ] Implement raw accelerometer and gyroscope acquisition.
+- [ ] Establish a repeatable neutral-pose calibration.
+- [ ] Implement filtering and sensor interpretation.
+- [ ] Define a versioned Bluetooth message format.
+- [ ] Test sensor data integrity and update rate.
 
-## 4. Firmware
+## 4. Wireless and actuator controller
 
-- [ ] Create a documented hardware configuration.
-- [ ] Implement sensor acquisition.
-- [ ] Implement calibration and filtering.
-- [ ] Define the input-to-joint mapping.
-- [ ] Implement bounded servo commands.
-- [ ] Add diagnostics and fault handling.
+- [ ] Configure Bluetooth communication between ESP32-C3 and ESP32-WROOM.
+- [ ] Implement packet validation and stale-data detection.
+- [ ] Establish the WROOM-to-PCA9685 I²C connection.
+- [ ] Map the five FS90 servos to PCA9685 channels.
+- [ ] Calibrate neutral positions and safe pulse limits.
+- [ ] Define safe behaviour on link loss or invalid sensor data.
 
-## 5. Integration and validation
+## 5. Power and wiring
 
-- [ ] Integrate electronics with the mechanical assembly.
-- [ ] Test individual joints before coordinated movement.
-- [ ] Verify travel limits and mechanical clearances.
-- [ ] Test repeatability and response to sensor input.
-- [ ] Document failures, fixes and measured performance.
+- [ ] Confirm the battery / input source.
+- [ ] Finalise LM2596 converter count and output rails.
+- [ ] Calculate servo current demand and supply margin.
+- [ ] Verify converter output voltages before connecting electronics.
+- [ ] Document common-ground and distribution arrangement.
+- [ ] Inspect wiring, connectors, insulation and power switch.
 
-## 6. Release documentation
+## 6. Integration and testing
 
+- [ ] Test each sensor node independently.
+- [ ] Test Bluetooth communication without servo movement.
+- [ ] Test each servo independently with safe travel limits.
+- [ ] Integrate the mechanical tendons and elastic returns.
+- [ ] Test one finger at a time.
+- [ ] Integrate all five servo channels.
+- [ ] Tune sensor-to-servo mapping.
+- [ ] Record repeatability, response, range of motion and power behaviour.
+
+## 7. Repository and release quality
+
+- [ ] Add firmware source and build instructions.
 - [ ] Add final wiring diagrams and pin maps.
-- [ ] Add CAD and fabrication files.
-- [ ] Add firmware build and upload instructions.
-- [ ] Replace TBD entries in the bill of materials.
-- [ ] Add photos and test evidence.
-- [ ] Choose and add a licence if the project is to be licensed.
+- [ ] Add CAD files and revision notes.
+- [ ] Add photographs of the build.
+- [ ] Add measured test results.
+- [ ] Update the BOM with exact supplier prices and receipts.
+- [ ] Add a licence only if the author intends to grant reuse rights.
 
 ## Change log
 
-- **2026-12-02:** Initial documentation structure and roadmap created.
+- **2026-12-02:** Initial roadmap and repository documentation.
+- **2026-12-02:** Updated roadmap to reflect the ESP32-C3 sensor node, Bluetooth link, ESP32-WROOM actuator node, TCA9548A, PCA9685 and five-FS90 hand architecture.
